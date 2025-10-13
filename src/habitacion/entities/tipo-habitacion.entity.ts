@@ -41,6 +41,9 @@ export class TipoHabitacion {
   @Column({ type: "boolean", default: true })
   activo: boolean;
 
+  @ManyToOne(() => Hotel, (hotel) => hotel.tipo_habitaciones, {
+    onDelete: "CASCADE",
+  })
   @JoinColumn({ name: "hotel_id" })
   hotel: Hotel;
 

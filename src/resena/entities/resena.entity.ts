@@ -40,6 +40,9 @@ export class Resena {
   @Column({ type: "boolean", default: false })
   verificada: boolean;
 
+  @ManyToOne(() => Hotel, (hotel) => hotel.resenas, {
+    onDelete: "CASCADE",
+  })
   @JoinColumn({ name: "hotel_id" })
   hotel: Hotel;
 
