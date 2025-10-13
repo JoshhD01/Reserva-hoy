@@ -49,6 +49,10 @@ export class UserService {
     return user;
   }
 
+  async findAll() {
+    return this.usuarioRepository.find();
+  }
+
   async validatePassword(
     email: string,
     password: string
