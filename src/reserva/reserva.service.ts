@@ -102,6 +102,35 @@ export class ReservaService {
     return this.reservaRepository.save(reserva);
   }
 
+  async update(id: number) {
+    const reserva = await this.findOne(id);
+
+    if (reserva.estado !== EstadoReserva.PENDIENTE) {
+      throw new ConflictException("Only pending reservations can be updated");
+    }
+
+    Object.assign(reserva, { estado: EstadoReserva.COMPLETADA });
+    return this.reservaRepository.save(reserva);
+  }
+
+  async findOne(id: number) {
+    const reserva = await this.reservaRepository.findOne({
+      where: { id },
+      relations: [
+        "cliente",
+        "habitacion",
+        "habitacion.tipo_habitacion",
+        "habitacion.tipo_habitacion.hotel",
+      ],
+    });
+
+    if (!reserva) {
+      throw new NotFoundException("Reservation not found");
+    }
+
+    return reserva;
+  }
+
   async findAll() {
     return this.reservaRepository.find({
       relations: [
