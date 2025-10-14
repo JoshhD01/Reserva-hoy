@@ -7,6 +7,8 @@ import {
   UseGuards,
   Request,
   SetMetadata,
+  Param,
+  Patch,
 } from "@nestjs/common";
 import { ReservaService } from "./reserva.service";
 import { CreateReservaDto } from "./dto/create-reserva.dto";
@@ -58,6 +60,18 @@ export class ReservaController {
       statusCode: HttpStatus.OK,
       message: "Your reservations retrieved successfully",
       data: reservas,
+    };
+  }
+
+  @Patch(":id")
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @SetMetadata("roles", [TipoUsuario.ADMINISTRADOR])
+  async update(@Param("id") id: string) {
+    const reserva = await this.reservaService.update(+id);
+    return {
+      statusCode: HttpStatus.OK,
+      message: "Reservation updated successfully",
+      data: reserva,
     };
   }
 }
